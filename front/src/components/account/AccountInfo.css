@@ -1,0 +1,31 @@
+.account-info {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+.user-avatar {
+    width: 45px;
+    height: 45px;
+    background-color: #007bff;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.user-icon {
+    font-size: 2rem;
+    color: #007bff;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.user-icon:hover {
+    transform: scale(1.1);
+}

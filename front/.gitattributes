@@ -1,0 +1,2 @@
+# Forcer LF pour les scripts shell
+scripts/*.sh text eol=lf

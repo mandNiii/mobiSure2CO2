@@ -1,0 +1,73 @@
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+  CC_PROD_APP_ID: app_73100a1e-7b51-46d6-af88-7e42b469ba02  # ID de l'app de production
+  CC_RECETTE_APP_ID: app_fc6ddb7d-43da-48c1-b499-8d20b6820fda  # ID de l'app de recette
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+  MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version"
+
+cache:
+  paths:
+    - .m2/repository/
+  key: "${CI_COMMIT_REF_SLUG}"
+
+default:
+  image: maven:3.9.4-eclipse-temurin-21
+  before_script:
+    - set -e
+    - echo "Starting pipeline for branch $CI_COMMIT_BRANCH"
+    - echo "Using Maven version $(mvn -version)"
+
+build:
+  stage: build
+  script:
+    - echo "Building the project..."
+    - mvn ${MAVEN_CLI_OPTS} clean package -DskipTests
+  artifacts:
+    paths:
+      - target/*.jar
+    expire_in: 1 week
+    reports:
+      junit:
+        - target/surefire-reports/TEST-*.xml
+  rules:
+    - if: $CI_COMMIT_BRANCH
+
+test:
+  stage: test
+  script:
+    - echo "Running tests..."
+    - mvn ${MAVEN_CLI_OPTS} verify
+  artifacts:
+    reports:
+      junit:
+        - target/surefire-reports/TEST-*.xml
+  rules:
+    - if: $CI_COMMIT_BRANCH
+
+deploy-recette:
+  image:
+    name: clevercloud/clever-tools
+    entrypoint: ["/bin/sh", "-c"]
+  stage: deploy
+  script:
+    - clever link $CC_RECETTE_APP_ID
+    - clever deploy --force
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'  # Déploiement en recette sur la branche develop
+      when: on_success
+
+deploy-production:
+  image:
+    name: clevercloud/clever-tools
+    entrypoint: ["/bin/sh", "-c"]
+  stage: deploy
+  script:
+    - clever link $CC_PROD_APP_ID
+    - clever deploy --force
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master"'  # Déploiement en production sur la branche master
+      when: on_success

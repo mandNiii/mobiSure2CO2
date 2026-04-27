@@ -1,0 +1,59 @@
+.custom-navbar {
+    background-color: #343a40;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.custom-navbar .navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.custom-navbar .navbar-brand:hover {
+    color: #cccccc;
+}
+
+.custom-navbar .nav-link-custom {
+    color: #ffffff;
+    font-weight: 500;
+    margin-right: 15px;
+    transition: color 0.3s ease-in-out;
+}
+
+.custom-navbar .nav-link-custom:hover {
+    color: #ffcc00;
+}
+
+
+.custom-navbar .btn-outline-light {
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    border-width: 1px;
+    transition: all 0.3s ease-in-out;
+}
+
+.custom-navbar .btn-outline-light:hover {
+    background-color: #ffffff;
+    color: #343a40;
+    border-width: 1px;
+}
+
+.custom-navbar .btn-outline-danger {
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    border-width: 1px;
+    transition: all 0.3s ease-in-out;
+}
+
+.custom-navbar .btn-outline-danger:hover {
+    background-color: #dc3545;
+    color: #ffffff;
+    border-width: 1px;
+}

@@ -1,0 +1,309 @@
+{
+	"info": {
+		"_postman_id": "c947e8d5-833d-4c56-a594-1cfd120ca807",
+		"name": "Carbon Sutra - Collection d’API",
+		"description": "Collection Postman pour tester les endpoints du contrôleur CarbonEstimateController. Tous les endpoints sont documentés en français.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28323033"
+	},
+	"item": [
+		{
+			"name": "1) Récupérer la liste des marques de véhicules",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/carbon/vehicles/brands",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"carbon",
+						"vehicles",
+						"brands"
+					]
+				},
+				"description": "Retourne la liste des marques de véhicules disponibles en base locale."
+			},
+			"response": []
+		},
+		{
+			"name": "2) Récupérer la liste des modèles pour une marque",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/carbon/vehicles/models?make=Toyota",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"carbon",
+						"vehicles",
+						"models"
+					],
+					"query": [
+						{
+							"key": "make",
+							"value": "Toyota"
+						}
+					]
+				},
+				"description": "Retourne la liste des modèles pour la marque spécifiée. Dans cet exemple, la marque est 'Toyota'."
+			},
+			"response": []
+		},
+		{
+			"name": "3) Estimer les émissions carbone pour un véhicule (par marque/modèle)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"vehicleMake\": \"Toyota\",\n    \"vehicleModel\": \"Corolla\",\n    \"distanceValue\": 100,\n    \"distanceUnit\": \"km\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/carbon/estimate/vehicle/model",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"carbon",
+						"estimate",
+						"vehicle",
+						"model"
+					]
+				},
+				"description": "Calcule l’empreinte carbone associée à un trajet donné, en fonction de la marque et du modèle du véhicule."
+			},
+			"response": []
+		},
+		{
+			"name": "4) Estimer les émissions carbone pour un véhicule (par type de carburant)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"vehicleType\": \"Car-Size-Average\",\n    \"fuelType\": \"Diesel\",\n    \"distanceValue\": 200,\n    \"distanceUnit\": \"km\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/carbon/estimate/vehicle/type",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"carbon",
+						"estimate",
+						"vehicle",
+						"type"
+					]
+				},
+				"description": "Calcule l’empreinte carbone en fonction du type de véhicule (ex : 'car', 'motorbike') et du type de carburant (ex : 'gasoline', 'diesel')."
+			},
+			"response": []
+		},
+		{
+			"name": "5) Estimer les émissions carbone pour une consommation de carburant",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"fuelUsage\": \"commercial\",\n    \"fuelName\": \"Diesel\",\n    \"fuelValue\": 15\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/carbon/estimate/fuel",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"carbon",
+						"estimate",
+						"fuel"
+					]
+				},
+				"description": "Calcule l'empreinte carbone selon la quantité de carburant consommé (ex. 15 litres d'essence)."
+			},
+			"response": []
+		},
+		{
+			"name": "6) Estimer les émissions carbone pour une consommation électrique",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"electricityUnit\": \"kWh\",\n    \"electricityValue\": 100,\n    \"countryName\": \"France\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/carbon/estimate/electricity",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"carbon",
+						"estimate",
+						"electricity"
+					]
+				},
+				"description": "Calcule l’empreinte carbone pour une consommation électrique (kWh) dans un pays donné."
+			},
+			"response": []
+		},
+		{
+			"name": "7) Estimer les émissions carbone pour un vol",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"iataFrom\": \"CDG\",\n    \"iataTo\": \"JFK\",\n    \"flightClass\": \"economy\",\n    \"passengers\": 2\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/carbon/estimate/flight",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"carbon",
+						"estimate",
+						"flight"
+					]
+				},
+				"description": "Calcule l’empreinte carbone pour un vol au départ de CDG (Paris) vers JFK (New York), en classe économique pour 2 passagers."
+			},
+			"response": []
+		},
+		{
+			"name": "8) Obtenir la liste des codes IATA pour un pays",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/carbon/airports/iata?country=France",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"carbon",
+						"airports",
+						"iata"
+					],
+					"query": [
+						{
+							"key": "country",
+							"value": "France"
+						}
+					]
+				},
+				"description": "Retourne tous les codes IATA d’aéroport pour le pays spécifié."
+			},
+			"response": []
+		},
+		{
+			"name": "9) Obtenir les détails d'un aéroport à partir de son code IATA",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/carbon/airports/details?iata=CDG",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"carbon",
+						"airports",
+						"details"
+					],
+					"query": [
+						{
+							"key": "iata",
+							"value": "CDG"
+						}
+					]
+				},
+				"description": "Retourne les informations détaillées de l’aéroport correspondant (exemple : CDG pour l’aéroport de Paris-Charles-de-Gaulle)."
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "basic",
+		"basic": [
+			{
+				"key": "username",
+				"value": "admin@admin.com",
+				"type": "string"
+			},
+			{
+				"key": "password",
+				"value": "a",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}

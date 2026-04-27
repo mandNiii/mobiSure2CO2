@@ -1,0 +1,22 @@
+{
+  "files": {
+    "main.css": "/static/css/main.112f43a1.css",
+    "main.js": "/static/js/main.681cf97b.js",
+    "static/media/nature2.jpg": "/static/media/nature2.52f5b58ffa86c0c14c7b.jpg",
+    "static/media/nature4.jpg": "/static/media/nature4.bf47421e8e7259816a06.jpg",
+    "static/media/nature1.jpg": "/static/media/nature1.5a554e5aa4cc88e2552a.jpg",
+    "static/media/nature3.jpg": "/static/media/nature3.5b682c10c972345ece7f.jpg",
+    "static/media/trott_electrique.jpeg": "/static/media/trott_electrique.6c724a740562e5b49fb8.jpeg",
+    "static/media/bootstrap-icons.woff?": "/static/media/bootstrap-icons.39795c0b4513de014cf8.woff",
+    "static/media/assurance.jpg": "/static/media/assurance.1ca7afb28a71c15c8bdf.jpg",
+    "static/media/bootstrap-icons.woff2?": "/static/media/bootstrap-icons.b7bcc075b395c14ce8c2.woff2",
+    "static/media/co2.jpg": "/static/media/co2.3bb6992c36a4755b6f33.jpg",
+    "index.html": "/index.html",
+    "main.112f43a1.css.map": "/static/css/main.112f43a1.css.map",
+    "main.681cf97b.js.map": "/static/js/main.681cf97b.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.112f43a1.css",
+    "static/js/main.681cf97b.js"
+  ]
+}

@@ -1,0 +1,80 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+dist/
+
+# Cache
+.cache/
+.angular/
+
+# IDE Specific Files (VSCode, IntelliJ, WebStorm)
+.vscode/
+.idea/
+*.iml
+
+# System-specific files
+.DS_Store
+Thumbs.db
+
+# Environment Variables
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# Log files
+*.log
+logs/
+*.log.*
+
+# Coverage files
+/coverage/
+
+# ESLint and Prettier cache
+.eslintcache
+.prettiercache
+
+# Test output
+/karma-results/
+test-results/
+
+# TypeScript
+*.tsbuildinfo
+
+# Storybook
+storybook-static/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# React Native specific
+.expo/
+*.expo-shared/
+
+# MacOS specific
+._*
+
+# Windows specific
+*.lnk
+
+# Parcel-bundler
+.parcel-cache/
+
+# Visual Studio specific
+.vs/
+
+# IntelliJ-specific index files
+/out/
+
+# Firebase (optional, if used)
+.firebaserc
+.firebase/

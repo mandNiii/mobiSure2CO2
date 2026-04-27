@@ -1,0 +1,246 @@
+.list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.list-item {
+    display: flex;
+    flex-direction: column;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s;
+}
+
+.list-item:hover {
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+}
+
+.centered-form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top : 60px;
+    height: 70vh;
+}
+
+.centered-form {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.item-header h2 {
+    font-size: 1.2em;
+    margin: 0;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.button {
+    padding: 5px 10px;
+    font-size: 0.9em;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.button-show {
+    background-color: #007bff;
+    color: white;
+}
+
+.button-show:hover {
+    background-color: #0056b3;
+}
+
+.button-delete {
+    background-color: #dc3545;
+    color: white;
+}
+
+.button-delete:hover {
+    background-color: #a71d2a;
+}
+
+.button-register {
+    background-color: #007bff;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.item-details {
+    font-size: 0.9em;
+    color: #555;
+    margin-top: 10px;
+    padding-left: 10px;
+    border-left: 2px solid #007bff;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.button-submit {
+    background-color: #28a745;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button-submit:hover {
+    background-color: #218838;
+}
+
+.error-message {
+    color: red;
+    margin-bottom: 10px;
+}
+
+.button-delete:disabled {
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+    border: none;
+}
+
+.form-container input:disabled,
+.form-container select:disabled,
+.form-container textarea:disabled {
+    background-color: #f0f0f0;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.button-submit:disabled {
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.disabled-message {
+    color: #999;
+    font-style: italic;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.user-avatar {
+    background-color: #007bff;
+    color: white;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    transition: transform 0.2s ease-in-out;
+}
+
+.user-avatar:hover {
+    transform: scale(1.1);
+    background-color: #0056b3;
+}
+
+/* Conteneur principal */
+.notif-container {
+    position: relative;
+}
+
+/* Bouton Notifications */
+.notif-button {
+    position: relative;
+}
+
+/* Badge des notifications */
+.notif-badge {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+}
+
+/* Fenêtre contextuelle des notifications */
+.notif-popup {
+    max-height: 300px; /* Limite de hauteur pour les notifications */
+    overflow-y: auto; /* Ajout du défilement si nécessaire */
+}
+
+/* Élément individuel de notification */
+.notif-item {
+    margin-bottom: 8px;
+}
+
+.close-notif {
+    text-decoration: none;
+    padding: 0;
+    color: #007bff;
+}
+
+.forgot-password-link {
+    display: inline-block;
+    margin-top: 10px;
+    text-align: center;
+    color: #007bff;
+    font-size: 0.85em;
+    font-weight: bold;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.forgot-password-link:hover {
+    color: white;
+    background-color: #007bff;
+    text-decoration: none;
+    box-shadow: 0px 4px 6px rgba(0, 123, 255, 0.3);
+}
+
+.forgot-password-link:focus {
+    outline: none;
+    color: white;
+    background-color: #0056b3;
+}

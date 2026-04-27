@@ -1,0 +1,95 @@
+stages:
+  - build
+  - commit
+  - deploy
+
+variables:
+  GIT_DEPTH: 0
+  CC_PROD_APP_ID: app_989fef42-705b-4b3d-a839-2adacfc7f551
+  CC_RECETTE_APP_ID: app_224dcd2c-d096-4d37-9286-d95862234e33
+
+cache:
+  paths:
+    - node_modules/
+  key: "${CI_COMMIT_REF_SLUG}"
+
+default:
+  before_script:
+    - set -e
+    - echo "Starting pipeline for branch $CI_COMMIT_BRANCH"
+
+# 1. Build React app
+build:
+  image: node:22
+  stage: build
+  before_script:
+    - echo "Using Node.js version $(node -v) and npm $(npm -v)"
+  script:
+    - echo "Installing dependencies..."
+    - npm install
+    - echo "Building the React application..."
+    - npm run build
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - build/
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "main"'
+
+# 2. Commit auto du dossier build
+commit-build:
+  image: alpine:latest
+  stage: commit
+  dependencies:
+    - build
+  before_script:
+    - apk add --no-cache git
+  script:
+    - |
+      git config --global user.email "ci@example.com"
+      git config --global user.name "GitLab CI"
+      
+      mkdir clone
+      cd clone
+      git clone https://$CI_REPO_USER:$CI_REPO_TOKEN@gitlab.univ-lille.fr/nizar.mandour.etu/fiabilidev-mobisuremoinsdeco2-front.git .
+      git checkout $CI_COMMIT_BRANCH
+      git pull origin $CI_COMMIT_BRANCH --rebase
+      
+      rm -rf build
+      cp -r ../build ./build
+
+      git add build
+      git commit -m "ci: add build folder [ci skip]" || echo "No changes to commit"
+      git push origin $CI_COMMIT_BRANCH
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "main"'
+
+# 3. Déploiement recette (Staging)
+deploy-recette:
+  image:
+    name: clevercloud/clever-tools
+    entrypoint: ["/bin/sh", "-c"]
+  stage: deploy
+  script:
+    - echo "Deploying the application to Clever Cloud (Staging) using Dockerfile..."
+    - clever login --token "$CLEVER_TOKEN" --secret "$CLEVER_SECRET"
+    - clever link $CC_RECETTE_APP_ID
+    - clever deploy --force
+  when: on_success
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+
+# 4. Déploiement production
+deploy-production:
+  image:
+    name: clevercloud/clever-tools
+    entrypoint: ["/bin/sh", "-c"]
+  stage: deploy
+  script:
+    - echo "Deploying the application to Clever Cloud (Production) using Dockerfile..."
+    - clever login --token "$CLEVER_TOKEN" --secret "$CLEVER_SECRET"
+    - clever link $CC_PROD_APP_ID
+    - clever deploy --force
+  when: on_success
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
